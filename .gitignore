@@ -1,0 +1,61 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Model weights (large binary files) ────────────────────────────────────────
+# Pretrained / downloaded weights in root
+*.pt
+*.pth
+*.onnx
+*.tflite
+# But DO track saved_models/ weights (project outputs) 
+!saved_models/*.pt
+!saved_models/*.pth
+
+# ── Dataset (30 GB — never commit) ────────────────────────────────────────────
+Data/
+datasets/
+*.cache
+
+# ── Ultralytics scratch runs (val1-valN, etc.) ────────────────────────────────
+runs/detect/val*/
+runs/detect/train*/
+# Keep the named validation outputs
+!runs/detect/val_baseline/
+!runs/detect/val_modified/
+# Keep the v2 training CSVs
+!runs/detect/results/
+!runs/detect/results/runs/
+!runs/detect/results/runs/baseline_yolov8n_v2/
+!runs/detect/results/runs/baseline_yolov8n_v2/results.csv
+!runs/detect/results/runs/modified_yolov8s_cbam_v2/
+!runs/detect/results/runs/modified_yolov8s_cbam_v2/results.csv
+
+# ── Generated output (re-creatable) ───────────────────────────────────────────
+results/plots/
+results/runs/
+
+# ── IDE / OS ──────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+wandb/
